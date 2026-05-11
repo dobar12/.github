@@ -1,0 +1,18 @@
+main.yml
+name: Genesis Pulse
+on:
+  push:
+    branches: [ main ]
+  schedule:
+    - cron: '0 * * * *' # Автоматичен рестарт на всеки час
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - name: Set up Python
+        uses: actions/setup-python@v2
+        with:
+          python-version: '3.x'
+      - name: Run Node 0
+        run: python main.py
